@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-template-ssti-scanner"
+version = "0.1.0"
+description = "Scans Jinja2, Mustache, and Python format-string agent prompt templates for Server-Side Template Injection, unsafe attribute traversal (__class__, __globals__), and unescaped user-controlled system blocks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+prompt-template-ssti-scanner = "prompt_template_ssti_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_template_ssti_scanner*"]
